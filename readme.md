@@ -1,71 +1,101 @@
-# Recursive PDF Merger
 
-## 📄 Description
 
-This Python script provides a simple, command-line utility to find all PDF files within a specified **input directory** (including any subdirectories) and merge them into a single, cohesive PDF document.
+# 🔐 PDF Merger App
 
-It's ideal for combining multiple chapters, reports, or scattered documents from a complex folder structure into one master file.
+This application provides a robust, web-based graphical user interface (GUI) for merging multiple PDF files into a single document with advanced features. It is built using **Python** and the **Streamlit** framework.
 
-## ✨ Features
+## ✨ Key Features
 
-- **Recursive Search:** Automatically traverses all subfolders within the `input` directory to find every `.pdf` file.
-- **Automatic Directory Creation:** Creates the `output` directory if it does not already exist.
-- **Consistent Merging:** Sorts the discovered PDF files alphabetically before merging to ensure a predictable and consistent document order.
-- **Customizable Output:** The output folder and merged filename can be easily changed within the script.
+* **Easy File Upload:** Upload multiple PDF files directly through the web interface.
+* **Custom Merge Order (Drag-and-Drop):** Use the integrated sorter to manually rearrange the PDF files to define the exact merging sequence.
+* **Password Protection Removal:** If a source PDF is password-protected, the app allows you to input the password, decrypt the file during processing, and merge its contents. **The final merged output file will be unencrypted.**
+* **Reliable Merging:** Combines all successfully processed PDFs into one consolidated, clean file.
+* **Downloadable Output:** Provides a direct button to download the merged PDF file.
 
-## 🛠️ Prerequisites
+---
 
-You must have **Python 3.x** installed on your system.
+## 🚀 Installation and Setup
 
-This script relies on the `PyPDF2` library, which is a powerful and popular tool for working with PDF documents in Python.
+Follow these steps to set up and run the application locally on your machine.
 
-## 📦 Installation
+### 1. Prerequisites
 
-1. **Clone or Download** this repository/script file (`merge_pdfs.py`).
+You must have **Python 3.8+** installed on your system. It is **highly recommended** to use a virtual environment to manage dependencies.
 
-2. **Install the required library** using pip:
+### 2. Virtual Environment Setup
 
-   ```bash
-   pip install PyPDF2
-   ```
+Activate your virtual environment (if you haven't already):
 
-## 🚀 Usage
-
-Follow these simple steps to run the merger:
-
-1. **Setup the Directory Structure:** Create a new folder named `input` in the same directory where you saved the Python script.
-
-   ```
-   /project_root
-   ├── merge_pdfs.py
-   └── input/  <-- PLACE YOUR PDFs HERE
-   ```
-
-2. **Place Your Files:** Copy all the PDF files you wish to merge into the newly created `input` folder. You can also organize them into subfolders—the script will find them all!
-
-3. **Run the Script:** Execute the Python script from your terminal:
-
-   ```bash
-   python merge_pdfs.py
-   ```
-
-4. **Find the Result:** Once the script finishes, a new folder named `output` will be created (if it didn't exist), and the merged PDF will be inside.
-
-   The default output file is: `output/all_merged_documents.pdf`
-
-## ⚙️ Configuration (Optional)
-
-You can easily modify the input/output paths and the final filename by editing the variables in the `if __name__ == "__main__":` block of the script:
-
-```python
-if __name__ == "__main__":
-    # ... (other setup code)
-
-    input_folder_name = "input"       # Change this to modify the source folder name
-    output_folder_name = "output"     # Change this to modify the destination folder name
-
-    # ... (path construction code)
-
-    # Example Usage:
-    merge_pdfs_in_directory(input_path, output_path, "my_custom_report.pdf") # Change "all_merged_documents.pdf" to your desired filename
+**macOS/Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
 ```
+
+**Windows:**
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+Install all necessary Python libraries: **Streamlit** (for the GUI), **PyPDF2** (for PDF manipulation), and **streamlit-sortables** (for drag-and-drop).
+
+```bash
+pip install streamlit PyPDF2 streamlit-sortables
+or 
+pip install -r requirements.txt
+```
+
+------
+
+## 💻 Usage
+
+### 1. Save the Code
+
+Save the Streamlit application code (the final version) into a file named `pdf_merger_STVPW.py`.
+
+### 2. Run the App
+
+With your virtual environment activated, run the Streamlit application from your terminal:
+
+Bash
+
+```
+streamlit run pdf_merger_ST_VPW.py
+```
+
+### 3. Application Workflow
+
+1. **Upload Files:** Click "**1. Choose PDF files**" to select your documents.
+2. **Input Passwords (Optional):** If any file is protected, the app will generate an input field under "**2. Password Input**." Enter the correct password to allow the file to be decrypted and merged.
+3. **Reorder Files:** Under "**3. Drag-and-Drop to Reorder**," click and drag the file names to arrange them in the desired merge sequence (top file comes first).
+4. **Merge:** Click the "**✨ Execute Merge**" button.
+5. **Download:** Once successful, click "**⬇️ Download Merged PDF**."
+
+------
+
+## ⚠️ Troubleshooting a Common Error
+
+If you see a `ModuleNotFoundError` despite having installed the libraries:
+
+```
+ModuleNotFoundError: No module named '...'
+```
+
+This means you are running the application using a Python interpreter *outside* of your activated virtual environment.
+
+**Solution:** Ensure you execute the `source venv/bin/activate` (or Windows equivalent) command **before** running `streamlit run ...`. Your terminal prompt must display `(venv)` to confirm activation.
+
+------
+
+## 📦 Project Details
+
+**Libraries Used:**
+
+- `streamlit`: For creating the interactive web GUI.
+- `PyPDF2`: For reading, decrypting, and merging the PDF files.
+- `streamlit-sortables`: For enabling the user-friendly drag-and-drop functionality.
+- `io.BytesIO`: For efficiently handling files in memory without saving them to the disk.
